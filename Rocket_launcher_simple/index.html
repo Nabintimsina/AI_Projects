@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b17" />
+    <meta
+      name="description"
+      content="Plan a mission and watch your rocket launch into space."
+    />
+    <title>Orbit — Mission Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>orbit<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>MISSION CONTROL</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span>01</span> YOUR NEXT ADVENTURE</p>
+          <h1 id="page-title">A little space<br />for <span>big dreams.</span></h1>
+          <p class="intro-copy">
+            Set your mission parameters. When you’re ready, the sky is yours.
+          </p>
+        </section>
+
+        <section class="mission-layout" aria-label="Rocket launch mission">
+          <form class="mission-card" id="mission-form">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">FLIGHT PLAN</p>
+                <h2>Mission details</h2>
+              </div>
+              <span class="step-badge">01 / 02</span>
+            </div>
+
+            <label class="field-label" for="mission-name">Mission name</label>
+            <input
+              id="mission-name"
+              name="missionName"
+              type="text"
+              maxlength="28"
+              value="Starlight"
+              placeholder="Name your mission"
+              required
+            />
+
+            <label class="field-label" for="destination">Destination</label>
+            <div class="select-wrap">
+              <select id="destination" name="destination">
+                <option value="the Moon">The Moon</option>
+                <option value="Mars">Mars</option>
+                <option value="deep space">Deep space</option>
+                <option value="the stars">The stars</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </div>
+
+            <div class="field-label duration-label">
+              <label for="flight-duration">Flight time</label>
+              <span class="range-value"><output id="duration-value">8</output> sec</span>
+            </div>
+            <input
+              class="duration-slider"
+              id="flight-duration"
+              name="flightDuration"
+              type="range"
+              min="4"
+              max="14"
+              value="8"
+            />
+            <div class="range-ends" aria-hidden="true"><span>QUICK</span><span>SCENIC</span></div>
+
+            <div class="field-label color-label">
+              <span>Rocket color</span>
+              <span class="color-options" role="group" aria-label="Choose rocket color">
+                <button class="color-swatch is-selected" type="button" data-color="#ff745e" aria-label="Coral rocket" aria-pressed="true"></button>
+                <button class="color-swatch" type="button" data-color="#b39aff" aria-label="Lilac rocket" aria-pressed="false"></button>
+                <button class="color-swatch" type="button" data-color="#66d8c0" aria-label="Mint rocket" aria-pressed="false"></button>
+                <button class="color-swatch" type="button" data-color="#ffd36b" aria-label="Gold rocket" aria-pressed="false"></button>
+              </span>
+            </div>
+
+            <fieldset class="rocket-model-field">
+              <legend class="field-label">Rocket model</legend>
+              <div class="model-options" role="group" aria-label="Choose rocket model">
+                <button class="model-option is-selected" type="button" data-model="atlas" aria-pressed="true">Atlas</button>
+                <button class="model-option" type="button" data-model="swift" aria-pressed="false">Swift</button>
+                <button class="model-option" type="button" data-model="comet" aria-pressed="false">Comet</button>
+              </div>
+            </fieldset>
+
+            <div class="launch-settings">
+              <label class="countdown-setting" for="countdown-length">
+                <span class="field-label">Countdown</span>
+                <select id="countdown-length" name="countdownLength">
+                  <option value="3">3 sec</option>
+                  <option value="5">5 sec</option>
+                  <option value="10">10 sec</option>
+                </select>
+              </label>
+              <label class="sound-setting" for="sound-toggle">
+                <span class="field-label">Sound</span>
+                <span class="sound-control">
+                  <input id="sound-toggle" type="checkbox" />
+                  <span class="sound-switch" aria-hidden="true"></span>
+                  <span id="sound-state">Off</span>
+                </span>
+              </label>
+            </div>
+
+            <button class="launch-button" type="submit">
+              <span class="launch-button-icon" aria-hidden="true">↗</span>
+              <span id="launch-button-text">Prepare for launch</span>
+            </button>
+            <p class="form-note"><span aria-hidden="true">✦</span> No experience needed. Just imagination.</p>
+          </form>
+
+          <section class="launch-panel" id="launch-panel" aria-label="Launch animation">
+            <div class="scene-sky" id="scene-sky">
+              <div class="scene-stars" aria-hidden="true"></div>
+              <div class="moon moon-one" aria-hidden="true"></div>
+              <div class="moon moon-two" aria-hidden="true"></div>
+              <div class="scene-topline">
+                <span class="live-label"><span></span> <span id="scene-status">READY WHEN YOU ARE</span></span>
+                <span class="scene-coordinate">34° 12′ N&nbsp; 118° 19′ W</span>
+              </div>
+              <div class="mission-display">
+                <p class="eyebrow">CURRENT MISSION</p>
+                <h2 id="scene-mission-name">Starlight</h2>
+                <p>Destination <span id="scene-destination">The Moon</span></p>
+              </div>
+              <div class="countdown" id="countdown" aria-live="polite"></div>
+              <div class="rocket-wrap" id="rocket-wrap" aria-hidden="true">
+                <div class="rocket-smoke"></div>
+                <svg class="rocket" viewBox="0 0 74 174" data-model="atlas" role="img">
+                  <path class="rocket-fin" d="M22 104 5 137l20-8 12-18zm30 0 17 33-20-8-12-18z" />
+                  <path class="rocket-body" d="M37 5C25 19 18 39 18 65v54h38V65C56 39 49 19 37 5Z" />
+                  <path class="rocket-window-ring" d="M37 45a11 11 0 1 0 0 22 11 11 0 0 0 0-22Z" />
+                  <path class="rocket-window" d="M37 49a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z" />
+                  <path class="rocket-base" d="M25 108h24v13H25z" />
+                  <path class="rocket-flame" d="M29 121h16l-8 31z" />
+                  <path class="rocket-flame-core" d="M34 121h6l-3 19z" />
+                </svg>
+              </div>
+              <div class="launch-pad" aria-hidden="true"><span></span></div>
+              <div class="planet-horizon" aria-hidden="true"></div>
+              <div class="scene-footer">
+                <span id="scene-footer-text">AWAITING FLIGHT PLAN</span>
+                <span class="scene-clock">T<span id="scene-clock">−</span></span>
+              </div>
+              <div class="arrival-message" id="arrival-message" aria-live="polite">
+                <span class="arrival-icon" aria-hidden="true">✦</span>
+                <p>Somewhere new.</p>
+                <span id="arrival-destination">MISSION COMPLETE</span>
+              </div>
+            </div>
+            <div class="scene-caption">
+              <span><span class="caption-dot"></span> YOUR LAUNCH WINDOW IS OPEN</span>
+              <span>MAKE IT COUNT <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="telemetry" aria-label="Flight telemetry">
+              <div class="telemetry-heading">
+                <span>FLIGHT TELEMETRY</span>
+                <span class="telemetry-live"><span></span> LIVE</span>
+              </div>
+              <div class="telemetry-stats">
+                <div>
+                  <span class="telemetry-label">ALTITUDE</span>
+                  <strong><output id="telemetry-altitude">0</output><small> km</small></strong>
+                </div>
+                <div>
+                  <span class="telemetry-label">VELOCITY</span>
+                  <strong><output id="telemetry-speed">0.0</output><small> km/s</small></strong>
+                </div>
+                <div>
+                  <span class="telemetry-label">FLIGHT</span>
+                  <strong><output id="telemetry-progress">0</output><small>%</small></strong>
+                </div>
+              </div>
+              <progress id="flight-progress" max="100" value="0" aria-label="Flight progress">0%</progress>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>ONE SMALL STEP FOR YOUR IMAGINATION.</span>
+        <span>MADE OF STARDUST <span aria-hidden="true">✦</span></span>
+      </footer>
+    </div>
+  </body>
+</html>
